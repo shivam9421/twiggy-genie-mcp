@@ -17,7 +17,7 @@ Small Node.js commerce API and MCP server backed by the supplied dataset. Run wi
 
 The app uses a long-running Node.js server and SQLite, so Render is the intended deployment target. The included `render.yaml` Blueprint uses Render's free service tier and ephemeral storage: account and commerce data can reset after a restart or redeploy, and the service may sleep when idle. Set provider and OAuth secrets in the Render dashboard only when those features are needed. After deployment, add the service URL to the resume project entry under **Projects → Twiggy Genie**, in the project title or first bullet (for example: `Live demo: https://<your-service>.onrender.com`).
 
-**Live demo:** [https://twiggy-genie-d2xd.onrender.com/](https://twiggy-genie-d2xd.onrender.com/)
+**Live demo:** [https://twiggy-genie-mcp-lhar.onrender.com/](https://twiggy-genie-mcp-lhar.onrender.com/)
 
 ## User accounts and profiles
 
