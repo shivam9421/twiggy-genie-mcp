@@ -4,7 +4,15 @@ The app is organized by responsibility so the backend can be expanded without ke
 
 ## Transport
 
-The Node process serves plain HTTP for local development (`http://localhost:3000`). Requests with an `Origin` header are checked against `TWIGGY_ALLOWED_ORIGINS`; configure the deployment's exact browser and MCP Inspector origins. A deployed service must use TLS behind a platform ingress.
+The Node process serves plain HTTP locally at `http://localhost:3000`. In production, Render terminates TLS and forwards requests to the Node service. The public app URL is [https://twiggy-genie-d2xd.onrender.com/](https://twiggy-genie-d2xd.onrender.com/).
+
+Requests with an `Origin` header are checked against the comma-separated `TWIGGY_ALLOWED_ORIGINS` allowlist. Set the exact deployed app origin, `https://twiggy-genie-d2xd.onrender.com`, in Render. Add any MCP Inspector origin only when that client needs browser access. The Google OAuth redirect must be `https://twiggy-genie-d2xd.onrender.com/api/auth/callback/google` in both Render's `GOOGLE_REDIRECT_URI` and the OAuth client's authorized redirect URI list. Set `TWIGGY_PUBLIC_URL` to the public app URL so password reset emails link back to the deployed app.
+
+## Production deployment
+
+The service runs on Render's free web service tier. It can sleep while idle, so the first request after inactivity may take longer. SQLite uses an ephemeral service filesystem in this configuration; account, session, cart, and order data can be lost when the service restarts or redeploys. Use persistent storage or an external database before relying on production data across restarts.
+
+Keep API keys and OAuth secrets in Render environment variables. Do not add them to the repository or browser code. The home page and API share one origin, so browser requests use the Render URL above.
 
 ```text
 DATASET/              Supplied restaurants, dishes, and sample intents
